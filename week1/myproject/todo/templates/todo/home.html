@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-4">Your TODOs</h2>
+
+{% if todos %}
+    <div class="space-y-4">
+        {% for todo in todos %}
+            <div class="bg-white p-4 rounded shadow flex justify-between items-center">
+
+                <div>
+                    <h3 class="text-xl font-semibold {% if todo.resolved %}line-through text-gray-500{% endif %}">
+                        {{ todo.title }}
+                    </h3>
+
+                    {% if todo.description %}
+                        <p class="text-gray-700">{{ todo.description }}</p>
+                    {% endif %}
+
+                    {% if todo.due_date %}
+                        <p class="text-sm text-gray-500">
+                            Due: {{ todo.due_date|date:"Y-m-d H:i" }}
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="space-x-2">
+
+                    <!-- Toggle resolved -->
+                    <a href="{% url 'todo:toggle' todo.id %}"
+                       class="px-3 py-1 bg-green-500 text-white rounded hover:bg-green-600">
+                        {% if todo.resolved %}Unresolve{% else %}Resolve{% endif %}
+                    </a>
+
+                    <!-- Edit -->
+                    <a href="{% url 'todo:edit' todo.id %}"
+                       class="px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600">
+                        Edit
+                    </a>
+
+                    <!-- Delete -->
+                    <a href="{% url 'todo:delete' todo.id %}"
+                       class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">
+                        Delete
+                    </a>
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <p class="text-gray-600">No TODOs yet. Click “Add TODO” to create one.</p>
+{% endif %}
+
+{% endblock %}
